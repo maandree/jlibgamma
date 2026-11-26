@@ -119,3 +119,19 @@ Java_libgamma_Site_libgamma_1site_1restore(JNIEnv *env, jclass class, jlong addr
 	(void) env;
 	(void) class;
 }
+
+/**
+ * Get the file descriptor used to communicate with the display server
+ *
+ * @param   address  The site state
+ * @return           The file descriptor, or -1 if the adjustment method does not
+ *                   use a file descriptor to communicate with the display server
+ */
+jint
+Java_libgamma_Site_libgamma_1get_1fd(JNIEnv *env, jclass class, jlong address)
+{
+	struct libgamma_site_state *this = (struct libgamma_site_state *)(uintptr_t)address;
+	return libgamma_get_fd(this);
+	(void) env;
+	(void) class;
+}

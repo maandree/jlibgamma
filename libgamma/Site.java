@@ -93,6 +93,18 @@ public class Site
 			throw new LibgammaException(r);
 	}
 
+	/**
+	 * Get the file descriptor used to communicate with the display server
+	 *
+	 * @return  The file descriptor, or {@code -1} if the adjustment method does
+	 *          not use a file descriptor to communicate with the display server.
+	 *          The file descriptor is owned by this site and must not be closed.
+	 */
+	public int get_fd()
+	{
+		return libgamma_get_fd(this.address);
+	}
+
 
 	/**
 	 * {@inheritDoc}
@@ -130,4 +142,13 @@ public class Site
 	 * @return           Zero on success, and error code on failure
 	 */
 	private static native int libgamma_site_restore(long address);
+
+	/**
+	 * Get the file descriptor used to communicate with the display server
+	 *
+	 * @param   address  The site state
+	 * @return           The file descriptor, or {@code -1} if the adjustment method does
+	 *                   not use a file descriptor to communicate with the display server
+	 */
+	private static native int libgamma_get_fd(long address);
 }
